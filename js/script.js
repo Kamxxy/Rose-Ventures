@@ -1,4 +1,3 @@
-// English-only site interactions. You only need to edit this file if you want to change functionality.
 const toast = (message) => {
   const el = document.querySelector("#toast");
   el.textContent = message;
@@ -67,7 +66,7 @@ document.querySelector("#contact-form").addEventListener("submit", event => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
   const message = [
-    "Hello Rose Furniture, I'd like to enquire about a project.",
+    "Hello Rose Furniture, I'd like to enquire about a project. My name is _____",
     `Name: ${data.get("name")}`,
     `Phone: ${data.get("phone")}`,
     `Service: ${data.get("service")}`,
