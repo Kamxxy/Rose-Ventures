@@ -164,17 +164,20 @@
     cursor:pointer;
     transition:transform .2s,background .2s
 }
-.button:hover{transform:translateY(-2px)}
+.button:hover{transform:translateY(-2px);background-color: #b79a69;}
 .button-gold{background:var(--gold);color:#fff}
 .button-dark{background:var(--ink);color:white}
 .button-light{background:var(--paper);color:var(--ink);margin-top:22px}
 
 .text-link{font-size:11px;border-bottom:1px solid #aaa;padding-bottom:6px}
+.text-link:hover{color: #b79a69;}
+
 .hero-points{display:flex;gap:42px;margin-top:75px}
 .hero-points div{display:flex;gap:12px;align-items:flex-start}
 .hero-points b{font:18px var(--serif);color:var(--gold)}
 .hero-points span{font-size:10px;line-height:1.5;color:#e0ded7}
 .hero-caption{position:absolute;right:7%;bottom:35px;font-size:8px;letter-spacing:.22em;color:#e0ded7}
+
 .search-strip{padding:35px 10%;display:flex;justify-content:space-between;align-items:center;background:var(--cream);gap:30px}
 .search-strip .eyebrow{margin-bottom:4px}
 .search-strip h2{font:500 23px var(--serif);margin:0}
@@ -239,15 +242,26 @@
 .reviews{overflow:hidden}
 .review-arrows{display:flex;gap:8px}
 .review-arrows button{width:42px;height:42px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
-.review-window{overflow:hidden}
-.review-track{display:flex;transition:transform .4s ease}
-.review{flex:0 0 33.333%;padding:28px 35px 30px 0;border-right:1px solid var(--line);margin-right:35px}
+.review-arrows button:hover{background-color: #b79a69;}
 .stars{color:var(--gold);letter-spacing:.15em;font-size:12px}
 .review blockquote{font:500 21px/1.55 var(--serif);margin:18px 0 25px;min-height:100px}
 .review b,.review small{display:block}
 .review b{font-size:11px}
 .review small{font-size:10px;color:var(--muted)}
 .dev-note{font-size:10px;color:#9a968c;margin-top:28px}
+/*review carousel*/
+.review-window{overflow:hidden}
+.review-track{display:flex;width: max-content;animation: reviewScroll 30s linear infinite;}
+.review{flex:0 0 380px;box-sizing: border-box;padding:28px 35px 30px 0;border-right:1px solid var(--line);margin-right:35px}
+/*continuous horizontal movement*/
+@keyframes reviewScroll {
+    from {transform: translateX(0);}
+    to {transform: translateX(-35%);}
+}
+/*pause on hover*/
+.review-window:hover .review-track {animation-play-state: paused;}
+/*accessibility: respect reduced motion*/
+@media (prefers-reduced-motion: reduce) {.review-track{animation: none;}}
 /*contact & form*/
 .contact{background:#eae7df;padding:100px 10%;display:grid;grid-template-columns:1fr 1fr;gap:12%;}
 .contact-intro h2{max-width:460px}
@@ -300,13 +314,15 @@
     z-index:20
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
+/*tablet*/
 @media(max-width:950px){
     .nav{gap:14px}
     .nav>a{font-size:10px}
     .section,.contact,.project-band{padding-left:7%;padding-right:7%}
     .product-card img{height:220px}.about{gap:6%}
+    .review{flex-basis: calc(100%/4);}
 }
+/*mobile*/
 @media(max-width:720px){
     .topbar{padding:0 5%;font-size:8px}
     .header{height:70px;padding:0 5%}
@@ -340,8 +356,9 @@
     .project-band{grid-template-columns:1fr;padding:75px 7%;gap:40px}
     .project-images img{height:220px}
     .project-images img+img{height:180px;margin-top:35px}
-    .review{flex-basis:85%;margin-right:20px}
+    .review{flex-basis: 300px;;margin-right:20px}
     .review blockquote{font-size:19px;min-height:0}
+    .review-track{width: 600%;}
     .contact{grid-template-columns:1fr;padding:75px 7%;gap:35px}
     .contact-form{padding:28px 23px}
     .footer{padding:45px 7% 22px}
