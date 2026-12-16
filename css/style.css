@@ -240,9 +240,6 @@
 .project-images img+img{height:240px;margin-top:65px}
 /*review*/
 .reviews{overflow:hidden}
-.review-arrows{display:flex;gap:8px}
-.review-arrows button{width:42px;height:42px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
-.review-arrows button:hover{background-color: #b79a69;}
 .stars{color:var(--gold);letter-spacing:.15em;font-size:12px}
 .review blockquote{font:500 21px/1.55 var(--serif);margin:18px 0 25px;min-height:100px}
 .review b,.review small{display:block}
@@ -251,12 +248,12 @@
 .dev-note{font-size:10px;color:#9a968c;margin-top:28px}
 /*review carousel*/
 .review-window{overflow:hidden}
-.review-track{display:flex;width: max-content;animation: reviewScroll 30s linear infinite;}
+.review-track{display:flex;width: max-content;animation: reviewScroll 40s linear infinite;}
 .review{flex:0 0 380px;box-sizing: border-box;padding:28px 35px 30px 0;border-right:1px solid var(--line);margin-right:35px}
 /*continuous horizontal movement*/
 @keyframes reviewScroll {
     from {transform: translateX(0);}
-    to {transform: translateX(-35%);}
+    to {transform: translateX(-50%);}
 }
 /*pause on hover*/
 .review-window:hover .review-track {animation-play-state: paused;}
@@ -314,6 +311,31 @@
     z-index:20
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+.quicklinks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+.quicklinks a {
+    font-size: 22px;
+    color: #b79a69;
+    transition: 0.3s ease;
+}
+.quicklinks a:hover {
+    transform: translateY(-4px);
+}
+
+/*font-awesome*/
+.fa-github
+.fa-whatsapp
+.fa-whatsapp:hover
+.fa-linkedin
+.fa-linkedin:hover
+.fa-instagram
+.fa-instagram:hover
+
 /*tablet*/
 @media(max-width:950px){
     .nav{gap:14px}

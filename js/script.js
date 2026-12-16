@@ -67,6 +67,7 @@ document.querySelector("#contact-form").addEventListener("submit", event => {
   const data = new FormData(event.currentTarget);
   const message = [
     "Hello Rose Furniture, I'd like to enquire about a project.",
+    
     `Name: ${data.get("name")}`,
     `Phone: ${data.get("phone")}`,
     `Service: ${data.get("service")}`,
