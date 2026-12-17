@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/collections.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -33,8 +34,19 @@
       </div>
       <form id="search-form">
         <input id="search-input" type="search" placeholder="e.g. sofa, TV unit, kitchen..." aria-label="Search furniture">
-        <button class="button button-dark" type="submit">Search <i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="button button-dark" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search </button>
       </form>
+    </section>
+    <section class="section" id="search-results-section" style="display: none;">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SEARCH RESULTS</p>
+      <h2 id="search-results-title">Results</h2>
+    </div>
+    <button class="button" id="clear-search" type="button">Clear Search ×</button>
+  </div>
+  <div class="product-grid" id="search-results-grid"></div>
+  <p id="no-results" style="display: none;">No design found for that search. Try "sofa", "bed", "kitchen" or "table". <a href="contact.html">Or ask us to build it custom.</a></p>
     </section>
     <section class="section collection" id="collection">
       <div class="section-heading">
@@ -44,22 +56,33 @@
         <p>Tailored solutions for every dimension, lifestyle and space.</p>
       </div>
       <div class="product-grid">
-        <article class="product-card">
-          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="Contemporary sofa">
-          <div><span>01 / LIVING</span><h3>Living Room</h3><p>Sofas · TV units · Coffee tables</p></div>
-        </article>
-        <article class="product-card">
-          <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=900&q=85" alt="Dining room interior">
-          <div><span>02 / DINING</span><h3>Dining Room</h3><p>Tables · Chairs · Storage</p></div>
-        </article>
-        <article class="product-card">
-          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Bedroom interior">
-          <div><span>03 / BEDROOM</span><h3>Bedroom</h3><p>Beds · Wardrobes · Bedside tables</p></div>
-        </article>
-        <article class="product-card">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Modern kitchen">
-          <div><span>04 / KITCHEN</span><h3>Kitchen & Interiors</h3><p>Kitchens · Cabinets · Custom solutions</p></div>
-        </article>
+  <a href="collection-detail.html?category=living-room" class="product-card-link">
+    <article class="product-card">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="Contemporary sofa">
+      <div><span>01 / LIVING</span><h3>Living Room</h3><p>Sofas · TV units · Coffee tables</p></div>
+    </article>
+  </a>
+
+  <a href="collection-detail.html?category=dining-room" class="product-card-link">
+    <article class="product-card">
+      <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=900&q=85" alt="Dining room interior">
+      <div><span>02 / DINING</span><h3>Dining Room</h3><p>Tables · Chairs · Storage</p></div>
+    </article>
+  </a>
+
+  <a href="collection-detail.html?category=bedroom" class="product-card-link">
+    <article class="product-card">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Bedroom interior">
+      <div><span>03 / BEDROOM</span><h3>Bedroom</h3><p>Beds · Wardrobes · Bedside tables</p></div>
+    </article>
+  </a>
+
+  <a href="collection-detail.html?category=kitchen" class="product-card-link">
+    <article class="product-card">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Modern kitchen">
+      <div><span>04 / KITCHEN</span><h3>Kitchen & Interiors</h3><p>Kitchens · Cabinets · Custom solutions</p></div>
+    </article>
+  </a>
       </div>
     </section>
   </main>
@@ -71,10 +94,11 @@
     <div class="footer-bottom">
         <span>© <span id="year"></span> Rose Ventures. <span>All rights reserved.</span></span>
       <div class="quicklinks">
-          <a href="#"><i class="fa-brands fa-github"></i></a>
-          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="#"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="github"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
         </div>
         <div>
             <a href="about.html">About</a>

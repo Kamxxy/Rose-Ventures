@@ -20,27 +20,59 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
   menuButton.textContent = "☰";
 }));
 
-// Furniture collection search
+// Furniture collection search (categories and designs)
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
 const productCards = [...document.querySelectorAll(".product-card")];
-searchForm.addEventListener("submit", event => {
-  event.preventDefault();
-  const term = searchInput.value.trim().toLowerCase();
-  if (!term) return toast("Please enter a product or category.");
-  const matches = productCards.filter(card => card.innerText.toLowerCase().includes(term));
-  productCards.forEach(card => card.classList.toggle("search-hidden", matches.length > 0 && !matches.includes(card)));
-  if (matches.length) {
-    document.querySelector("#collection").scrollIntoView({ behavior: "smooth" });
-    toast(`${matches.length} matching ${matches.length === 1 ? "category" : "categories"} found.`);
-  } else {
-    productCards.forEach(card => card.classList.remove("search-hidden"));
-    toast("No exact match. Showing all categories.");
-  }
-});
-searchInput.addEventListener("input", () => {
-  if (!searchInput.value.trim()) productCards.forEach(card => card.classList.remove("search-hidden"));
-});
+
+if (searchForm) {
+  searchForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const term = searchInput.value.trim().toLowerCase();
+    if (!term) return toast("Please enter a product or category.");
+
+    // finding a DESIGN in collections.js
+    // e.g. "sofa" -> Contemporary Sofa Set in living-room
+    let designMatch = null;
+    if (typeof collections !== 'undefined') {
+      for (const col of collections) {
+        for (const design of col.designs) {
+          const text = `${design.name} ${design.desc} ${col.name}`.toLowerCase();
+          if (text.includes(term)) {
+            designMatch = col;
+            break;
+          }
+        }
+        if (designMatch) break;
+      }
+    }
+
+    // If design is found, goes to its collection page
+    if (designMatch) {
+      toast(`Found in ${designMatch.name}. Opening collection...`);
+      setTimeout(() => {
+        window.location.href = `collection-detail.html?category=${designMatch.id}`;
+      }, 600);
+      return;
+    }
+
+    // Fallback: filter the 4 category cards
+    const matches = productCards.filter(card => card.innerText.toLowerCase().includes(term));
+    productCards.forEach(card => card.classList.toggle("search-hidden", matches.length > 0 && !matches.includes(card)));
+    
+    if (matches.length) {
+      document.querySelector("#collection").scrollIntoView({ behavior: "smooth" });
+      toast(`${matches.length} matching ${matches.length === 1 ? "category" : "categories"} found.`);
+    } else {
+      productCards.forEach(card => card.classList.remove("search-hidden"));
+      toast("No exact match. Showing all categories.");
+    }
+  });
+
+  searchInput.addEventListener("input", () => {
+    if (!searchInput.value.trim()) productCards.forEach(card => card.classList.remove("search-hidden"));
+  });
+}
 
 // Customer testimonial slider
 let reviewIndex = 0;

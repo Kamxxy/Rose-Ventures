@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rose Furniture — custom-made furniture and turnkey interior design solutions.">
+  <title>Rose Ventures | Our Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="topbar"><span>Custom furniture · Interior design · Abuja, Nigeria</span><a href="tel:+2349026705989">+234 902 670 5989</a></div>
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Rose Furniture home"><span class="brand-mark">R</span><span>ROSE <small>FURNITURE</small></span></a>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="collection.html">Collection</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+  <section class="section collection" id="collection">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ROSE FURNITURE COLLECTION</p>
+        <h2 id="collection-name">Loading...</h2>
+      </div>
+      <p id="collection-intro"></p>
+    </div>
+
+    <div class="product-grid" id="designs-grid"></div>
+  </section>
+</main>
+
+<script src="js/collections.js"></script>
+<script>
+  const categoryId = new URLSearchParams(window.location.search).get('category');
+  const collection = collections.find(c => c.id === categoryId);
+
+  if (!collection) {
+    document.getElementById('collection-name').textContent = "Collection not found";
+  } else {
+    document.getElementById('collection-name').textContent = collection.name;
+    document.getElementById('collection-intro').textContent = collection.intro;
+    document.title = `Rose Ventures | ${collection.name}`;
+
+    const grid = document.getElementById('designs-grid');
+    collection.designs.forEach(design => {
+      grid.innerHTML += `
+        <article class="product-card">
+          <img src="${design.image}" alt="${design.name}">
+          <div>
+            <span>${design.price}</span>
+            <h3>${design.name}</h3>
+            <p>${design.desc}</p>
+            <a href="contact.html" class="button button-dark">Enquire About This Design</a>
+          </div>
+        </article>
+      `;
+    });
+  }
+</script>
+  <footer class="footer">
+    <a class="brand brand-footer" href="index.html">
+        <span class="brand-mark">R</span><span>ROSE <small>FURNITURE</small></span>
+    </a>
+    <p>Custom furniture to match your style.</p>
+    <div class="footer-bottom">
+        <span>© <span id="year"></span> Rose Ventures. <span>All rights reserved.</span></span>
+      <div class="quicklinks">
+          <a href="#" class="github"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <div>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="index.html">Back to homepage <i class="fa-solid fa-arrow-up fa-bounce"></i></a>
+        </div>
+    </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
