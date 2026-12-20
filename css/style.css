@@ -169,6 +169,28 @@
 .button-dark{background:var(--ink);color:white}
 .button-light{background:var(--paper);color:var(--ink);margin-top:22px}
 
+/*back btn collection detail page*/
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 10px;
+  padding: 10px 16px;
+  background: #111;
+  color: #ddd;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 50px;
+  border: 1px solid #ddd;
+}
+
+.back-btn:hover {
+  background: #b79a69;
+  color: #fff;
+  border-color: #111;
+}
+
 .text-link{font-size:11px;border-bottom:1px solid #aaa;padding-bottom:6px}
 .text-link:hover{color: #b79a69;}
 
@@ -331,7 +353,7 @@
 }
 
 /*font-awesome*/
-.quicklinks a.github:hover { color: #ffffff; }
+.quicklinks a.twitter:hover { color: #ffffff; }
 .quicklinks a.linkedin:hover { color: #0077B5; }
 .quicklinks a.facebook:hover { color: #1877F2; }
 .quicklinks a.whatsapp:hover { color: #25D366; }
