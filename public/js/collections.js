@@ -7,14 +7,14 @@ const collections = [
     designs: [
       {
         name: "Contemporary Sofa Set",
-        image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85",
-        price: "From ₦850,000",
+        image: "images/living-room-3.jpg",
+        price: "From ₦3,000,000",
         desc: "3-seater sofa with solid wood frame, high-density foam and premium fabric. Available in any colour and size."
       },
       {
         name: "Modern TV Unit",
-        image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=85",
-        price: "From ₦420,000",
+        image: "images/living-room-1.jpg",
+        price: "From ₦3,500,000",
         desc: "Floating TV console with storage, cable management and LED lighting. Custom-built to your wall size."
       }
     ]
@@ -41,8 +41,8 @@ const collections = [
     designs: [
       {
         name: "Royal Bed Set",
-        image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85",
-        price: "From ₦950,000",
+        image: "images/bedroom-1.jpg",
+        price: "From ₦3,000,000",
         desc: "King-size bed with padded headboard, 2 bedside tables and full wardrobe option."
       }
     ]
@@ -55,9 +55,23 @@ const collections = [
     designs: [
       {
         name: "Modern Chef Kitchen",
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85",
-        price: "From ₦2,500,000",
+        image: "images/kitchen-3.jpg",
+        price: "From ₦3,500,000",
         desc: "Matte cabinets, stone countertop, pantry and full accessories. Measured and installed by Rose Ventures."
+      }
+    ]
+  },
+  {
+    id: "custom-furnitures",
+    name: "Custom Furnitures",
+    tagline: "Tables · Wardrobes · Chairs · Storage · Custom Solutions",
+    intro: "",
+    designs: [
+      {
+        name: "Outdoor Furniture",
+        image: "images/outdoor-furniture-1.jpg",
+        price: "From ₦2,000,000",
+        desc: "water resistant lavender, cleanly styled wooden body and a center coffee table",
       }
     ]
   }

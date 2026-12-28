@@ -176,22 +176,24 @@
   gap: 8px;
   margin: 20px 0 10px;
   padding: 10px 16px;
-  background: #111;
-  color: #ddd;
+  padding-bottom: 7px;
+  color: #111;
   text-decoration: none;
   font-weight: 600;
-  font-size: 14px;
-  border-radius: 50px;
-  border: 1px solid #ddd;
+  font-size: 11px;
+  border-bottom:1px solid var(--ink);
 }
 
 .back-btn:hover {
-  background: #b79a69;
-  color: #fff;
+  color: #b79a69;
   border-color: #111;
+  border-bottom:1px solid var(--gold);
 }
 
-.text-link{font-size:11px;border-bottom:1px solid #aaa;padding-bottom:6px}
+.text-link{
+    font-size:11px;border-bottom:1px solid #aaa;
+    padding-bottom:6px
+}
 .text-link:hover{color: #b79a69;}
 
 .hero-points{display:flex;gap:42px;margin-top:75px}
@@ -231,7 +233,11 @@
 .process b,.process small{display:block}
 .process b{font-size:12px}
 .process small{font-size:10px;color:var(--muted);margin-top:3px}
-.underlined{display:inline-block;font-size:11px;border-bottom:1px solid var(--gold);padding-bottom:7px}
+.underlined{
+    display:inline-block;
+    font-size:11px;border-bottom:1px solid var(--gold);
+    padding-bottom:7px
+}
 .collection{background:var(--cream)}
 .section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:42px}
 .section-heading h2{margin:0}
@@ -284,6 +290,7 @@
 .review-window:hover .review-track {animation-play-state: paused;}
 /*accessibility: respect reduced motion*/
 @media (prefers-reduced-motion: reduce) {.review-track{animation: none;}}
+
 /*contact & form*/
 .contact{background:#eae7df;padding:100px 10%;display:grid;grid-template-columns:1fr 1fr;gap:12%;}
 .contact-intro h2{max-width:460px}
